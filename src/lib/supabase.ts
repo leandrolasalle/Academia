@@ -106,10 +106,12 @@ export const api = {
     const supabase = getSupabaseClient();
     const plansArray = Object.values(plans).map(p => ({ id: p.id, label: p.label }));
     
+    console.log('Plans to save:', plansArray);
+    
     // Upsert plans
     const { error: plansError } = await supabase.from('workout_plans').upsert(plansArray);
     if (plansError) {
-      console.error(plansError);
+      console.error('Plans error:', plansError);
       throw plansError;
     }
 
@@ -134,12 +136,14 @@ export const api = {
       })
     );
     
+    console.log('Exercises to save:', exercisesArray);
+    
     // To ensure exact sync, we delete existing exercises and insert the new ones
     await supabase.from('exercises').delete().in('workout_plan_id', plansArray.map(p => p.id));
     if (exercisesArray.length > 0) {
        const { error: exError } = await supabase.from('exercises').insert(exercisesArray);
        if (exError) {
-         console.error(exError);
+         console.error('Exercises error:', exError);
          throw exError;
        }
     }

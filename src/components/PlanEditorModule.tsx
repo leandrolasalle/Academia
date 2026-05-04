@@ -37,7 +37,7 @@ export default function PlanEditorModule() {
 
   const addExercise = (planId: string, type: 'strength' | 'cardio' = 'strength') => {
     const newEx = {
-      id: Math.random().toString(36).substr(2, 9),
+      id: crypto.randomUUID(),
       name: '',
       type,
       target_sets: type === 'strength' ? 4 : undefined,
